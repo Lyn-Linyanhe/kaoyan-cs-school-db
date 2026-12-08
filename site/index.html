@@ -656,7 +656,8 @@ function majorRow(s, mj) {
     const avgTip = hasAvg
       ? `政 ${fmt(avg["政治"])} · 英 ${fmt(avg["英语"])} · 业一 ${fmt(avg["业务一"])} · 业二 ${fmt(avg["业务二"])}`
       : "";
-    const medNote = (e.med !== null && e.medSrc === "第三方字段") ? `<i class="src">源</i>` : "";
+    const medNote = (e.med !== null && e.medSrc === "第三方字段") ? `<i class="src">源</i>`
+      : (e.med !== null && /官方/.test(e.medSrc || "") ? `<i class="src" title="${htmlEscape(e.medSrc)}">官</i>` : "");
     const nNote = (e.medN !== null && e.medN !== undefined && e.medN > 0) ? `<i class="nn">${e.medN}人</i>` : "";
     const rng = (e.lo !== null && e.hi !== null) ? `${e.lo}–${e.hi}` : "—";
     const enroll = (e.n !== null && e.n !== undefined)
