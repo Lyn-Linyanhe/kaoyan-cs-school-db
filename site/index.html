@@ -101,7 +101,7 @@
   .mj-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; padding: 4px 0 8px; border-bottom: 1px dashed #eef1f6; }
   .mj-meta .mm-lbl { color: var(--sub); font-size: 12px; }
   .mj-meta .tiersel { min-height: 30px; padding: 3px 8px; font-size: 12.5px; }
-  .yr-head, .yr { display: grid; grid-template-columns: 50px 110px 96px 108px 70px 78px 72px 1fr;
+  .yr-head, .yr { display: grid; grid-template-columns: 50px 104px 82px 74px 98px 62px 68px 66px 1fr;
     align-items: center; gap: 4px; }
   .yr-head { font-size: 12px; color: var(--sub); padding: 5px 6px; border-bottom: 1px solid #eef0f3; }
   .yrs { list-style: none; margin: 0; padding: 0; }
@@ -240,7 +240,7 @@
   .card .med-max { margin-left: auto; }
   .card .body { background: #fcfdff; }
   .mj-body-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 0 12px; }
-  .mj-body-scroll .yr-head, .mj-body-scroll .yrs { min-width: 620px; }
+  .mj-body-scroll .yr-head, .mj-body-scroll .yrs { min-width: 700px; }
   .yr .avg { color: #6b7280; }
   .avg-full { display: none; margin-top: 6px; color: #6b7280; font-size: 12.5px; line-height: 1.6; }
   .mj-head .ck { flex: 0 0 auto; }
@@ -662,10 +662,14 @@ function majorRow(s, mj) {
     const enroll = (e.n !== null && e.n !== undefined)
       ? `${e.n}${e.yz !== null && e.yz !== undefined ? `<i class="nn">志${e.yz}${e.tj ? `/调${e.tj}` : ""}</i>` : ""}`
       : "—";
+    const applyCell = (e.ap !== null && e.ap !== undefined)
+      ? `${e.ap}${e.tm !== null && e.tm !== undefined ? `<i class="nn">推${e.tm}</i>` : ""}`
+      : (e.br !== null && e.br !== undefined ? `<span title="官方报录比">比 ${e.br}</span>` : "—");
     return `<li class="yr">
       <span class="y">${y}</span>
       <span class="cell"><b class="med">${fmt(e.med)}</b>${medNote}${nNote}</span>
       <span class="cell">${enroll}</span>
+      <span class="cell dim">${applyCell}</span>
       <span class="cell dim">${rng}</span>
       <span class="cell dim">${fmt(e.fs)}</span>
       <span class="cell dim">${fmt(e.fsLow)}</span>
@@ -709,6 +713,7 @@ function majorRow(s, mj) {
       </div>
       <div class="mj-body-scroll">
         <div class="yr-head"><span class="y">届</span><span class="cell">录取中位</span><span class="cell">录取数</span>
+          <span class="cell" title="报名人数（官方报录统计）">报考</span>
           <span class="cell">区间</span><span class="cell">进复试</span><span class="cell">进复最低</span>
           <span class="cell">通过率</span><span class="avg">科目均分</span></div>
         <ul class="yrs">${rows || '<li class="yr"><span class="y">—</span><span class="cell dim" style="grid-column:2/-1">暂无数据</span></li>'}</ul>
