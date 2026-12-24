@@ -673,7 +673,7 @@ function majorRow(s, mj) {
       <span class="cell dim">${applyCell}</span>
       <span class="cell dim">${rng}</span>
       <span class="cell dim">${fmt(e.fs)}</span>
-      <span class="cell dim">${fmt(e.fsLow)}</span>
+      <span class="cell dim">${e.line !== null && e.line !== undefined ? `<span title="官方复试线（院系细则）">线 ${e.line}</span>` : fmt(e.fsLow)}</span>
       <span class="cell">${rateCell(e.rate)}</span>
       ${avgTip ? `<span class="avg" title="科目均分">${avgTip}</span>` : `<span class="avg"></span>`}
     </li>`;
